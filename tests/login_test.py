@@ -1,9 +1,10 @@
 import time
 import pytest
-from pages.login_page import *
+from pages.login_page import LoginPage *
 @pytest.mark.usefixtures("setup")
 class TestLogin:
     def test_verify_the_allow_block(self):
-        loginPage=login_page(self.driver)
+	self.driver.get("https://www.flipkart.com/")
+        loginPage=LoginPage(self.driver)
         loginPage.click_on_login_btn()
         time.sleep(5)
